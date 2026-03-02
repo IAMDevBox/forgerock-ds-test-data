@@ -1,0 +1,133 @@
+# combined.template
+# Full enterprise directory scenario:
+# - 5,000 regular users across departments
+# - 100 manager accounts
+# - 50 service accounts
+# - 3-level group hierarchy (200 groups)
+# Usage: make-ldif -t combined.template -o enterprise.ldif
+
+define suffix=dc=example,dc=com
+define userbase=ou=people,dc=example,dc=com
+
+# ─── Branch structure ────────────────────────────────────────────────────────
+
+branch: dc=example,dc=com
+objectClass: top
+objectClass: domain
+
+branch: ou=people,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+
+branch: ou=groups,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+
+branch: ou=service-accounts,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+
+# ─── Managers (100 entries) ──────────────────────────────────────────────────
+
+template: manager
+rdnAttr: uid
+
+dn: uid=mgr-[sequentialNumber 4],ou=people,{suffix}
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+objectclass: extensibleObject
+uid: mgr-[sequentialNumber 4]
+givenName: <first>
+sn: <last>
+cn: <first> <last>
+mail: mgr-[sequentialNumber 4]@corp.example.com
+telephoneNumber: +1-555-<random:1000,9999>
+departmentNumber: <list:ENG-100,ENG-200,OPS-100,SEC-100,IT-100>
+employeeNumber: EMP-MGR-[sequentialNumber 4]
+title: <list:Engineering Manager,Principal Engineer,Director,VP Engineering,Head of Platform,Staff Engineer>
+userPassword: {SSHA}changeit
+employeeType: manager
+
+includeTemplate: manager
+subordinateTemplate: user 50
+
+# ─── Regular Users (5,000 entries) ──────────────────────────────────────────
+
+template: user
+rdnAttr: uid
+
+dn: uid=user-[sequentialNumber 5],ou=people,{suffix}
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+objectclass: extensibleObject
+uid: user-[sequentialNumber 5]
+givenName: <first>
+sn: <last>
+cn: <first> <last>
+mail: user-[sequentialNumber 5]@corp.example.com
+telephoneNumber: +1-555-<random:0000,9999>
+departmentNumber: <list:ENG-100,ENG-200,ENG-300,OPS-100,OPS-200,SEC-100,IT-100,IT-200,FIN-100,HR-100,SALES-100,SALES-200>
+employeeNumber: EMP-[sequentialNumber 5]
+title: <list:Software Engineer,Senior Engineer,Staff Engineer,DevOps Engineer,Security Analyst,Systems Administrator,Database Administrator,Network Engineer,QA Engineer,Product Manager>
+manager: uid=mgr-<random:0001,0100>,ou=people,{suffix}
+userPassword: {SSHA}changeit
+employeeType: regular
+
+# ─── Service Accounts (50 entries) ──────────────────────────────────────────
+
+template: serviceAccount
+rdnAttr: uid
+
+dn: uid=svc-<list:idm,ci,monitor,backup,sync,gw,report,audit>-[sequentialNumber 2],ou=service-accounts,{suffix}
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: svc-<list:idm,ci,monitor,backup,sync,gw,report,audit>-[sequentialNumber 2]
+cn: SVC <list:IDM,CI-Pipeline,Monitor,Backup,Sync,Gateway,Report,Audit> [sequentialNumber 2]
+sn: ServiceAccount
+mail: svc-[sequentialNumber 2]@svc.example.com
+description: Service account for automated operations
+employeeType: service-account
+userPassword: {SSHA}changeit
+
+# ─── Groups (200 total, 3 levels) ───────────────────────────────────────────
+
+template: divisionGroup
+rdnAttr: cn
+
+dn: cn=<list:Engineering,Operations,Security,Finance,HR>-Division,ou=groups,{suffix}
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: <list:Engineering,Operations,Security,Finance,HR>-Division
+description: Division-level group
+uniqueMember: cn=<list:Platform,Backend,Frontend,SRE,DevSecOps>-Department,ou=groups,{suffix}
+
+template: departmentGroup
+rdnAttr: cn
+
+dn: cn=<list:Platform,Backend,Frontend,SRE,DevSecOps,CloudOps,DataEng,QA,Identity,Infra>-Department,ou=groups,{suffix}
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: <list:Platform,Backend,Frontend,SRE,DevSecOps,CloudOps,DataEng,QA,Identity,Infra>-Department
+description: Department group
+uniqueMember: cn=Team-[sequentialNumber 3],ou=groups,{suffix}
+
+template: teamGroup
+rdnAttr: cn
+
+dn: cn=Team-[sequentialNumber 3],ou=groups,{suffix}
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: Team-[sequentialNumber 3]
+description: Individual team group with direct user members
+uniqueMember: uid=user-<random:00001,04999>,ou=people,{suffix}
+uniqueMember: uid=user-<random:00001,04999>,ou=people,{suffix}
+uniqueMember: uid=user-<random:00001,04999>,ou=people,{suffix}
+uniqueMember: uid=user-<random:00001,04999>,ou=people,{suffix}
+uniqueMember: uid=user-<random:00001,04999>,ou=people,{suffix}
+uniqueMember: uid=mgr-<random:0001,0100>,ou=people,{suffix}

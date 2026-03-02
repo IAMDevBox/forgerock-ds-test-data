@@ -1,0 +1,50 @@
+# groups-nested.template
+# 3-level nested group hierarchy: Division -> Department -> Team
+# Requires users to exist before importing groups
+# Usage: make-ldif -t groups-nested.template -o groups.ldif
+
+define suffix=dc=example,dc=com
+define userbase=ou=people,dc=example,dc=com
+
+branch: ou=groups,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+
+# Level 1: Division groups
+template: division
+rdnAttr: cn
+
+dn: cn=<list:Engineering,Operations,Security,Finance,HR>,ou=groups,{suffix}
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: <list:Engineering,Operations,Security,Finance,HR>
+description: Division group - <list:Engineering,Operations,Security,Finance,HR> division
+uniqueMember: cn=<list:Platform,Backend,Frontend,Infrastructure,DevSecOps>-Dept,ou=groups,{suffix}
+uniqueMember: cn=<list:DataEng,SRE,QA,CloudOps,Identity>-Dept,ou=groups,{suffix}
+
+# Level 2: Department groups
+template: department
+rdnAttr: cn
+
+dn: cn=<list:Platform,Backend,Frontend,Infrastructure,DevSecOps,DataEng,SRE,QA,CloudOps,Identity>-Dept,ou=groups,{suffix}
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: <list:Platform,Backend,Frontend,Infrastructure,DevSecOps,DataEng,SRE,QA,CloudOps,Identity>-Dept
+description: Department group
+uniqueMember: cn=<list:Platform,Backend,Frontend,Infrastructure,DevSecOps>-Squad-[sequentialNumber 2],ou=groups,{suffix}
+
+# Level 3: Team/Squad groups with actual user members
+template: team
+rdnAttr: cn
+
+dn: cn=<list:Platform,Backend,Frontend,Infrastructure,DevSecOps>-Squad-[sequentialNumber 2],ou=groups,{suffix}
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: <list:Platform,Backend,Frontend,Infrastructure,DevSecOps>-Squad-[sequentialNumber 2]
+description: Squad team group - members are individual users
+uniqueMember: uid=user-<random:0001,4999>,{userbase}
+uniqueMember: uid=user-<random:0001,4999>,{userbase}
+uniqueMember: uid=user-<random:0001,4999>,{userbase}
+uniqueMember: uid=user-<random:0001,4999>,{userbase}
+uniqueMember: uid=user-<random:0001,4999>,{userbase}
+uniqueMember: uid=mgr-<random:0001,0099>,{userbase}

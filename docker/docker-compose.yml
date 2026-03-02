@@ -1,0 +1,43 @@
+version: "3.8"
+
+# ForgeRock DS 7.x with 1000 test users pre-loaded via make-ldif
+# Requires valid ForgeRock DS Docker image (commercial license)
+# See: https://backstage.forgerock.com/docs/ds/7/docker-guide/
+
+services:
+  ds:
+    image: gcr.io/forgerock-io/ds/pit1:7.5.0
+    container_name: forgerock-ds-test
+    hostname: ds.corp.example.com
+    environment:
+      - DS_SET_UID_ADMIN_AND_MONITOR_PASSWORDS=true
+      - DS_UID_ADMIN_PASSWORD=password
+      - DS_UID_MONITOR_PASSWORD=password
+    ports:
+      - "1389:1389"   # LDAP (plain)
+      - "1636:1636"   # LDAPS
+      - "4444:4444"   # Admin connector
+      - "8989:8989"   # REST admin
+    volumes:
+      - ds-data:/opt/opendj/data
+      - ./setup.sh:/docker-entrypoint-init.d/50-load-test-data.sh:ro
+      - ../templates:/tmp/ldif-templates:ro
+      - ../scripts/generate.sh:/tmp/scripts/generate.sh:ro
+    networks:
+      - iam-net
+    healthcheck:
+      test: ["CMD", "/opt/opendj/bin/ldapsearch", "-H", "ldap://localhost:1389",
+             "-D", "cn=Directory Manager", "-w", "password",
+             "-b", "dc=example,dc=com", "(objectClass=domain)", "dn"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  ds-data:
+    driver: local
+
+networks:
+  iam-net:
+    driver: bridge

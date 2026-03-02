@@ -1,0 +1,29 @@
+# users-basic.template
+# Minimal inetOrgPerson entries for bulk testing
+# Usage: make-ldif -t users-basic.template -o output.ldif
+
+define suffix=dc=example,dc=com
+define numusers=<numusers>
+
+branch: dc=example,dc=com
+objectClass: top
+objectClass: domain
+
+branch: ou=people,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+
+template: user
+rdnAttr: uid
+
+dn: uid=user-[sequentialNumber 4],ou=people,{suffix}
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+uid: user-[sequentialNumber 4]
+givenName: User
+sn: LastName[sequentialNumber 4]
+cn: User LastName[sequentialNumber 4]
+mail: user-[sequentialNumber 4]@example.com
+userPassword: {SSHA}changeit

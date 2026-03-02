@@ -1,0 +1,8 @@
+output/
+*.ldif
+!examples/*.ldif
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+/tmp/

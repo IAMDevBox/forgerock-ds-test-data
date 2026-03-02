@@ -1,0 +1,60 @@
+# users-realistic.template
+# Full-profile users with departments, titles, managers, phone numbers
+# Suitable for IDM mapping tests and realistic load testing
+# Usage: make-ldif -t users-realistic.template -o output.ldif
+
+define suffix=dc=example,dc=com
+
+branch: dc=example,dc=com
+objectClass: top
+objectClass: domain
+
+branch: ou=people,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+
+template: managerUser
+rdnAttr: uid
+
+dn: uid=mgr-[sequentialNumber 4],ou=people,{suffix}
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+objectclass: extensibleObject
+uid: mgr-[sequentialNumber 4]
+givenName: <first>
+sn: <last>
+cn: <first> <last>
+mail: mgr-[sequentialNumber 4]@corp.example.com
+telephoneNumber: +1-555-<random:0000,9999>
+departmentNumber: <list:ENG-100,ENG-200,ENG-300,OPS-100,SEC-100,IT-100>
+employeeNumber: EMP-MGR-[sequentialNumber 4]
+title: <list:Engineering Manager,Principal Engineer,Director of Engineering,VP Engineering,Head of Platform>
+userPassword: {SSHA}changeit
+employeeType: manager
+
+includeTemplate: managerUser
+subordinateTemplate: user 10
+
+template: user
+rdnAttr: uid
+
+dn: uid=user-[sequentialNumber 4],ou=people,{suffix}
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+objectclass: extensibleObject
+uid: user-[sequentialNumber 4]
+givenName: <first>
+sn: <last>
+cn: <first> <last>
+mail: user-[sequentialNumber 4]@corp.example.com
+telephoneNumber: +1-555-<random:0000,9999>
+departmentNumber: <list:ENG-100,ENG-200,ENG-300,OPS-100,SEC-100,IT-100,FIN-100,HR-100,SALES-100>
+employeeNumber: EMP-[sequentialNumber 4]
+title: <list:Software Engineer,Senior Engineer,Staff Engineer,DevOps Engineer,Security Analyst,Systems Administrator,Database Administrator,Network Engineer>
+manager: uid=mgr-<random:0001,0099>,ou=people,{suffix}
+userPassword: {SSHA}changeit
+employeeType: regular
