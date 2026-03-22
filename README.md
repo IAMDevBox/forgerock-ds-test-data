@@ -6,13 +6,13 @@ Stop writing LDAP test data by hand. This repo gives you **runnable templates** 
 
 ## 📚 Full Tutorial
 
-➡ **[Advanced Techniques for Generating Test Data Using make-ldif in ForgeRock DS](https://iamdevbox.com/posts/advanced-techniques-for-generating-test-data-using-make-ldif-in-forgerock-ds/)**
+➡ **[Advanced Techniques for Generating Test Data Using make-ldif in ForgeRock DS](https://iamdevbox.com/posts/advanced-techniques-for-generating-test-data-using-make-ldif-in-forgerock-ds/?utm_source=github&utm_medium=companion-repo&utm_campaign=forgerock-ds-test-data)**
 
 Related articles:
-- [Initializing ForgeRock DS from LDIF Files: A Step-by-Step Guide](https://iamdevbox.com/posts/initializing-forgerock-ds-from-ldif-files-a-step-by-step-guide/)
-- [Extracting and Mapping Attributes from LDIF for ForgeRock IDM](https://iamdevbox.com/posts/extracting-and-mapping-attributes-from-ldif-for-forgerock-identity-management/)
-- [Validating IDM Mappings with Simulated LDIF Data](https://iamdevbox.com/posts/validating-and-testing-idm-mappings-with-simulated-ldif-data/)
-- [IAMDevBox.com — Identity & Access Management Blog](https://iamdevbox.com/)
+- [Initializing ForgeRock DS from LDIF Files: A Step-by-Step Guide](https://iamdevbox.com/posts/initializing-forgerock-ds-from-ldif-files-a-step-by-step-guide/?utm_source=github&utm_medium=companion-repo&utm_campaign=forgerock-ds-test-data)
+- [Extracting and Mapping Attributes from LDIF for ForgeRock IDM](https://iamdevbox.com/posts/extracting-and-mapping-attributes-from-ldif-for-forgerock-identity-management/?utm_source=github&utm_medium=companion-repo&utm_campaign=forgerock-ds-test-data)
+- [Validating IDM Mappings with Simulated LDIF Data](https://iamdevbox.com/posts/validating-and-testing-idm-mappings-with-simulated-ldif-data/?utm_source=github&utm_medium=companion-repo&utm_campaign=forgerock-ds-test-data)
+- [IAMDevBox.com — Identity & Access Management Blog](https://iamdevbox.com/?utm_source=github&utm_medium=companion-repo&utm_campaign=forgerock-ds-test-data)
 
 ---
 
@@ -276,7 +276,7 @@ MIT — free to use, fork, and adapt for your own IAM projects.
 
 ## More IAM Resources
 
-- 🌐 [IAMDevBox.com](https://iamdevbox.com/) — IAM engineering blog
-- 📖 [make-ldif Tutorial](https://iamdevbox.com/posts/advanced-techniques-for-generating-test-data-using-make-ldif-in-forgerock-ds/)
-- 🔧 [ForgeRock DS LDIF Import Guide](https://iamdevbox.com/posts/initializing-forgerock-ds-from-ldif-files-a-step-by-step-guide/)
-- 🗺 [IAM Tools Comparison](https://iamdevbox.com/posts/iam-tools-comparison-complete-guide-to-identity-platforms/)
+- 🌐 [IAMDevBox.com](https://iamdevbox.com/?utm_source=github&utm_medium=companion-repo&utm_campaign=forgerock-ds-test-data) — IAM engineering blog
+- 📖 [make-ldif Tutorial](https://iamdevbox.com/posts/advanced-techniques-for-generating-test-data-using-make-ldif-in-forgerock-ds/?utm_source=github&utm_medium=companion-repo&utm_campaign=forgerock-ds-test-data)
+- 🔧 [ForgeRock DS LDIF Import Guide](https://iamdevbox.com/posts/initializing-forgerock-ds-from-ldif-files-a-step-by-step-guide/?utm_source=github&utm_medium=companion-repo&utm_campaign=forgerock-ds-test-data)
+- 🗺 [IAM Tools Comparison](https://iamdevbox.com/posts/iam-tools-comparison-complete-guide-to-identity-platforms/?utm_source=github&utm_medium=companion-repo&utm_campaign=forgerock-ds-test-data)
